@@ -334,20 +334,3 @@ shuffleBtn.addEventListener('click', resetGame)
 
 renderBoard({ animatePositions: false })
 startCooldownTicker()
-
-// Dev-only helpers for manual / automated testing
-if (import.meta.env.DEV) {
-  window.__setNearWin = () => {
-    locked = false
-    secretEl.classList.remove('visible')
-    boardEl.classList.remove('celebrating')
-    state = [0, 1, 2, 3, 4, 5, 6, 8, 7]
-    moves = 0
-    movesEl.textContent = 'Ходы: 0'
-    shuffleBtn.textContent = 'Заново'
-    shuffleBtn.disabled = false
-    clearHints()
-    renderBoard({ animatePositions: false })
-    updateHintButton()
-  }
-}
