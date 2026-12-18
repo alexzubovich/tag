@@ -52,8 +52,7 @@ function cellPosition(index) {
   const row = Math.floor(index / SIZE)
   const col = index % SIZE
   const gap = 6
-  // left/top as percentages with gap accounted via calc in CSS width;
-  // use same gap units in px relative to board via CSS variables feel.
+
   return {
     left: `calc(${gap}px + ${col} * ((100% - ${gap * 4}px) / 3 + ${gap}px))`,
     top: `calc(${gap}px + ${row} * ((100% - ${gap * 4}px) / 3 + ${gap}px))`,
@@ -197,7 +196,6 @@ function showHints() {
   updateHintButton()
   clearHints()
 
-  // Highlight tiles that should move, in order (from index in current board)
   path.forEach((move, i) => {
     const tileEl = boardEl.querySelector(`.tile[data-tile="${move.tile}"]`)
     if (!tileEl) return
@@ -249,7 +247,6 @@ async function playWinSequence() {
 
   await wait(280)
 
-  // Fly in the missing 9th piece into the empty cell
   const emptyIndex = state.indexOf(8)
   const ninth = document.createElement('div')
   ninth.className = 'tile flying-in'
@@ -265,7 +262,6 @@ async function playWinSequence() {
   spawnSparkles()
   await wait(350)
 
-  // Explode all tiles outward
   const tiles = [...boardEl.querySelectorAll('.tile')]
   const boardRect = boardEl.getBoundingClientRect()
   const cx = boardRect.width / 2
@@ -288,9 +284,9 @@ async function playWinSequence() {
     tile.style.setProperty('--ox', `${ox}px`)
     tile.style.setProperty('--oy', `${oy}px`)
     tile.style.setProperty('--rot', `${rot}deg`)
-    // Inline keyframes via transform in animation — set final transform through CSS var workaround:
+
     tile.style.animation = 'none'
-    // Force reflow then apply custom explode
+
     void tile.offsetWidth
     tile.style.transition =
       'transform 1.15s cubic-bezier(0.2, 0.7, 0.3, 1), opacity 1.15s ease, filter 1.15s ease'
