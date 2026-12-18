@@ -1,5 +1,3 @@
-/** 8-puzzle solver: A* with Manhattan distance. Empty tile = 8. */
-
 const SIZE = 3
 const GOAL = [0, 1, 2, 3, 4, 5, 6, 7, 8]
 
@@ -41,16 +39,11 @@ function neighbors(state) {
     const next = state.slice()
     next[empty] = next[ni]
     next[ni] = 8
-    // The tile that moved into the empty cell
     moves.push({ state: next, movedTile: state[ni], from: ni, to: empty })
   }
   return moves
 }
 
-/**
- * Returns up to `limit` next optimal moves from current state toward the goal.
- * Each move: { tile, from, to }
- */
 export function getHintMoves(state, limit = 3) {
   if (key(state) === key(GOAL)) return []
 
@@ -98,7 +91,6 @@ export function isSolved(state) {
   return key(state) === key(GOAL)
 }
 
-/** Fisher-Yates shuffle that guarantees a solvable odd/even permutation for 8-puzzle. */
 export function shuffleSolvable() {
   const tiles = [0, 1, 2, 3, 4, 5, 6, 7, 8]
   do {
